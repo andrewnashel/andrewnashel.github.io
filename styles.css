@@ -48,6 +48,9 @@ a {
 }
 
 header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 15px;
   letter-spacing: -.02em;
   padding: 12px 0;
