@@ -1,0 +1,122 @@
+<div id="nashel-bars" aria-label="Andrew Nashel profile">
+  <header>
+    <div>
+      <h1>Andrew Nashel</h1>
+      <p>Technical Program Leader</p>
+    </div>
+    <a href="https://www.linkedin.com/in/andrewnashel/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+  </header>
+  <main aria-label="Organization bars">
+    <section aria-labelledby="an-work">
+      <h2 id="an-work">Work</h2>
+      <a href="https://www.doordash.com/" style="--major:#eb2807;--minor:#ffdbca;--on-minor:#88200b">DoorDash</a>
+      <a href="https://www.twilio.com/" style="--major:#121c2d;--minor:#f22f46;--on-minor:#121525">Twilio</a>
+      <a href="https://www.instacart.com/" style="--major:#003d29;--minor:#ff7900;--on-minor:#142d20">Instacart</a>
+      <a href="https://www.fidelity.com/" style="--major:#287438;--minor:#c5e86c;--on-minor:#16391c">Fidelity Investments</a>
+      <a href="https://www.cisco.com/" style="--major:#055478;--minor:#27c5ef;--on-minor:#042f44">Cisco Systems</a>
+      <a href="https://www.sandia.gov/" style="--major:#153253;--minor:#e7b657;--on-minor:#152a42">Sandia National Laboratories</a>
+    </section>
+    <section aria-labelledby="an-education">
+      <h2 id="an-education">Education</h2>
+      <a href="https://www.unc.edu/" style="--major:#83badd;--minor:#13294b;--on-major:#102642">University of North Carolina at Chapel Hill</a>
+      <a href="https://www.grinnell.edu/" style="--major:#b51632;--minor:#201f21">Grinnell College</a>
+      <a href="https://www.ed.ac.uk/" style="--major:#10265b;--minor:#d8223a">University of Edinburgh</a>
+    </section>
+    <div class="tracker" aria-hidden="true"></div>
+  </main>
+</div>
+<style>
+body:has(> #nashel-bars){margin:0;background:light-dark(#d8e1e6,#1d2932)}
+#nashel-bars{--paper:light-dark(#d8e1e6,#1d2932);--ink:light-dark(#152531,#f0f5f7);--speed:340ms;--end:10%;--pad:clamp(18px,5vw,76px);--ease:cubic-bezier(.2,.76,.22,1);container-type:inline-size;background:var(--paper);color:var(--ink);padding:clamp(18px,3vw,36px) 0 0;font:500 16px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif}
+#nashel-bars *{box-sizing:border-box}
+#nashel-bars header{padding-inline:var(--pad);display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#nashel-bars h1{font:600 clamp(33px,7.2cqw,74px)/1.05 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.065em;color:inherit;margin:0}
+#nashel-bars header p{font:400 clamp(17px,2.5cqw,26px)/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.025em;margin:7px 0 0;color:light-dark(#415867,#bfd0db)}
+#nashel-bars a{color:inherit;text-decoration:none}
+#nashel-bars header a{font-size:15px;letter-spacing:-.02em;padding:12px 0}
+#nashel-bars header a:hover{text-decoration:underline;text-underline-offset:4px}
+#nashel-bars main{display:block;position:relative;margin-top:clamp(28px,5cqw,46px)}
+#nashel-bars section{display:grid;gap:0}
+#nashel-bars section+section{margin-top:clamp(22px,3.6cqw,38px)}
+#nashel-bars h2{margin:0 var(--pad) 12px;color:inherit;font:600 12px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+#nashel-bars section a{position:relative;display:flex;align-items:center;isolation:isolate;min-height:clamp(55px,7.3cqw,84px);padding:12px calc(max(var(--end),48px) + var(--slope,22cqw) + 12px) 12px var(--pad);font:500 clamp(17px,2.9cqw,30px)/1.16 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.035em;background:var(--major);color:var(--on-major,#fff)}
+#nashel-bars .wipe{position:absolute;inset:0;display:flex;align-items:center;padding:inherit;background:var(--minor);color:var(--on-minor,#fff);clip-path:polygon(calc(100% - max(var(--end),48px) - var(--top,0px)) 0,100% 0,100% 100%,calc(100% - max(var(--end),48px) - var(--bottom,20px)) 100%);transition:clip-path var(--speed) var(--ease);pointer-events:none}
+#nashel-bars .arrow{position:absolute;right:0;width:max(var(--end),48px);display:grid;place-items:center;color:var(--on-minor,#fff);transition:transform var(--speed) var(--ease)}
+#nashel-bars .arrow svg{display:block;width:clamp(18px,2.5cqw,26px);height:auto}
+#nashel-bars .active .wipe{clip-path:polygon(0 0,100% 0,100% 100%,-12% 100%)}
+#nashel-bars .active .arrow{transform:translate(3px,-3px)}
+#nashel-bars .tracker{position:absolute;top:0;left:0;width:5px;z-index:2;pointer-events:none;opacity:0;background:var(--ink);transition:transform 220ms var(--ease),height 220ms var(--ease),opacity 120ms}
+#nashel-bars a:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+@media(prefers-reduced-motion:reduce){#nashel-bars :is(.tracker,.wipe,.arrow){transition:none}}
+</style>
+<script>
+(()=>{
+ const root=document.getElementById('nashel-bars')
+ const main=root.querySelector('main')
+ const tracker=main.querySelector('.tracker')
+ let current=null
+ function position(){
+   if(!current)return
+   tracker.style.transform='translateY('+current.offsetTop+'px)'
+   tracker.style.height=current.offsetHeight+'px'
+ }
+ function select(row){
+   if(current===row)return
+   current?.classList.remove('active')
+   if(row&&!current)tracker.style.transition='none'
+   current=row
+   if(!row){tracker.style.opacity=0;return}
+   row.classList.add('active')
+   position()
+   tracker.getBoundingClientRect()
+   tracker.style.transition=''
+   tracker.style.opacity=1
+ }
+ for(const row of main.querySelectorAll('a')){
+   const wipe=document.createElement('span')
+   wipe.className='wipe'
+   wipe.setAttribute('aria-hidden','true')
+   wipe.textContent=row.textContent
+   row.append(wipe)
+   row.insertAdjacentHTML('beforeend','<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></span>')
+   row.target='_blank'
+   row.rel='noopener'
+   row.addEventListener('pointerenter',()=>select(row))
+   row.addEventListener('focus',()=>select(row))
+   row.addEventListener("blur",e=>{if(current===row)select(main.contains(e.relatedTarget)?e.relatedTarget:null)})
+   row.addEventListener('pointerleave',e=>{
+     if(e.pointerType==='touch')select(null)
+   })
+ }
+ main.addEventListener('pointerleave',()=>select(main.querySelector('a:focus-visible')))
+ main.addEventListener('pointerover',e=>{
+   if(e.target.matches('h2'))select(main.querySelector('a:focus-visible'))
+ })
+ function alignSlash(){
+   const rows=[...main.querySelectorAll('a')]
+   const start=rows[0].getBoundingClientRect().top
+   const height=rows[rows.length-1].getBoundingClientRect().bottom-start
+   const slope=main.clientWidth*(main.clientWidth<540 ? .16 : .26)
+   const bounds=rows.map(row=>row.getBoundingClientRect())
+   main.style.setProperty('--slope',slope+'px')
+   rows.forEach((row,i)=>{
+     for(const edge of ['top','bottom']){
+       row.style.setProperty('--'+edge,((bounds[i][edge]-start)/height*slope)+'px')
+     }
+   })
+   position()
+ }
+ alignSlash()
+ new ResizeObserver(alignSlash).observe(main)
+ if(globalThis.Tweak){
+   const state={end:10,speed:340}
+   const tweak=new Tweak({container:main,onChange:()=>{
+     root.style.setProperty('--end',state.end+'%')
+     root.style.setProperty('--speed',state.speed+'ms')
+     position()
+   }})
+   tweak.addSlider(state,'end',{label:'Secondary color width',min:6,max:18,unit:'%'})
+   tweak.addSlider(state,'speed',{label:'Slide time',min:100,max:750,step:10,unit:'ms'})
+ }
+})()
+</script>
